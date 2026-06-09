@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist – NayaBuyBazar</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Wishlist</span></div>
+    <h1 class="page-title">My Wishlist</h1>
+    <p id="wish-count-text" style="color:var(--text-light);margin-top:8px;font-size:0.9rem;"></p>
+  </div>
+</div>
+<section class="section">
+  <div class="section-inner">
+    <div class="product-grid wishlist-grid" id="wishlist-grid"></div>
+  </div>
+</section>
+<div id="footer-placeholder"></div>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const count = document.getElementById('wish-count-text');
+  if (count) count.textContent = `${wishlist.length} item${wishlist.length !== 1 ? 's' : ''} saved`;
+  renderWishlistItems();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Vault – NayaBuyBazar</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* ═══ LUXURY LIGHT & GOLD OVERRIDES ═══ */
+  :root {
+    --vault-bg: #fcfcfc;
+    --vault-white: #ffffff;
+    --vault-text-dark: #111111;
+    --vault-gold: #ffd000; /* High-end vibrant cyber gold/yellow */
+    --vault-gray-light: #f4f4f4;
+    --vault-gray-text: #666666;
+    --vault-border: rgba(0, 0, 0, 0.06);
+  }
+
+  body {
+    background-color: var(--vault-bg);
+    color: var(--vault-text-dark);
+  }
+
+  /* Bright Premium Header Layout */
+  .vault-header {
+    background: linear-gradient(180deg, #ffffff 0%, var(--vault-bg) 100%);
+    border-bottom: 1px solid var(--vault-border);
+    padding: 100px 0 60px 0;
+    position: relative;
+  }
+
+  .vault-header-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .vault-breadcrumb {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--vault-gray-text);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .vault-breadcrumb a {
+    color: var(--vault-gray-text);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .vault-breadcrumb a:hover {
+    color: var(--vault-text-dark);
+  }
+
+  .vault-title {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--vault-text-dark);
+  }
+
+  .vault-title em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--vault-text-dark);
+    text-shadow: 2px 2px 0px var(--vault-gold); /* Subtle premium highlight effect */
+    text-transform: lowercase;
+    font-weight: 400;
+  }
+
+  .vault-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .vault-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--vault-text-dark);
+    background: var(--vault-gold);
+    padding: 6px 14px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(255, 208, 0, 0.2);
+  }
+
+  .vault-live-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--vault-text-dark);
+    border-radius: 50%;
+    animation: vaultPulse 1.8s infinite ease-in-out;
+  }
+
+  @keyframes vaultPulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.6; }
+  }
+
+  .vault-count-text {
+    font-size: 0.85rem;
+    color: var(--vault-gray-text);
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+
+  /* Frosted Glass Floating Filter Navigation Strip */
+  .vault-filter-bar {
+    background: rgba(252, 252, 252, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--vault-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .vault-filter-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    gap: 20px;
+  }
+
+  .vault-filter-tags {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 6px 0;
+    scrollbar-width: none;
+  }
+
+  .vault-filter-tags::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vault-tag-btn {
+    background: var(--vault-white);
+    border: 1px solid var(--vault-border);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vault-gray-text);
+    padding: 10px 24px;
+    cursor: pointer;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .vault-tag-btn:hover {
+    color: var(--vault-text-dark);
+    border-color: var(--vault-text-dark);
+    background: var(--vault-white);
+  }
+
+  .vault-tag-btn.active {
+    color: var(--vault-text-dark);
+    background: var(--vault-gold);
+    border-color: var(--vault-gold);
+    box-shadow: 0 6px 15px rgba(255, 208, 0, 0.25);
+  }
+
+  .vault-sort-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .vault-sort-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--vault-gray-text);
+    font-weight: 700;
+  }
+
+  .vault-select {
+    border: 1px solid var(--vault-border);
+    background: var(--vault-white);
+    padding: 10px 36px 10px 16px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    font-weight: 600;
+    color: var(--vault-text-dark);
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><path d='M0 3l5 5 5-5z' fill='%23111111'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+    transition: border-color 0.2s;
+  }
+
+  .vault-select:focus {
+    border-color: var(--vault-text-dark);
+  }
+
+  .catalog-wrapper {
+    padding: 80px 0;
+    background: var(--vault-bg);
+    min-height: 500px;
+  }
+
+  #products-grid {
+    transition: opacity 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  @media (max-width: 768px) {
+    .vault-filter-inner {
+      flex-direction: column;
+      height: auto;
+      padding: 20px 24px;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .vault-filter-tags {
+      width: 100%;
+    }
+    .vault-sort-box {
+      width: 100%;
+      justify-content: space-between;
+      border-top: 1px solid var(--vault-border);
+      padding-top: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div class="vault-header">
+  <div class="vault-header-inner">
+    <div class="vault-breadcrumb">
+      <a href="index.html">Home</a> / <span style="color: var(--vault-text-dark); font-weight:700;">The Vault</span>
+    </div>
+    <h1 class="vault-title">Curated Street <em>inventory</em></h1>
+    
+    <div class="vault-meta-row">
+      <div class="vault-live-indicator">
+        <span class="vault-live-dot"></span> Verified Authentic
+      </div>
+      <p class="vault-count-text" id="product-count">Loading collection...</p>
+    </div>
+  </div>
+</div>
+
+<div class="vault-filter-bar">
+  <div class="vault-filter-inner">
+    <div class="vault-filter-tags">
+      <button class="vault-tag-btn active" data-filter="all">All Drops</button>
+      <button class="vault-tag-btn" data-filter="adidas">Adidas</button>
+      <button class="vault-tag-btn" data-filter="nike">Nike</button>
+      <button class="vault-tag-btn" data-filter="jordan">Jordan</button>
+      <button class="vault-tag-btn" data-filter="newbalance">New Balance</button>
+      <button class="vault-tag-btn" data-filter="vans">Vans</button>
+      <button class="vault-tag-btn" data-filter="puma">Puma</button>
+      <button class="vault-tag-btn" data-filter="converse">Converse</button>
+      <button class="vault-tag-btn" data-filter="converse">Brooks</button>
+      <button class="vault-tag-btn" data-filter="converse">Oxford</button>
+      <button class="vault-tag-btn" data-filter="converse">Fiaravon Shoes</button>
+      <button class="vault-tag-btn" data-filter="converse">chelsea</button>
+      <button class="vault-tag-btn" data-filter="converse">Loafer</button>
+      <button class="vault-tag-btn" data-filter="converse">Stride Loafer</button>
+    </div>
+    
+    <div class="vault-sort-box">
+      <span class="vault-sort-label">Sort:</span>
+      <select id="sort-select" class="vault-select">
+        <option value="featured">Hype Priority</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating">Top Rated Icons</option>
+        <option value="newest">Latest Releases</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<section class="catalog-wrapper">
+    <div class="section-inner">
+      <div class="product-grid" id="products-grid"></div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+  <script src="js/components.js"></script>
+
+
+  <div id="cod-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(8px); padding:20px;">
+    <div style="background:#ffffff; color:#111111; padding:32px; border-radius:16px; max-width:450px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,0.3); position:relative; font-family:sans-serif;">
+      <button onclick="closeCodModal()" style="position:absolute; top:16px; right:16px; background:none; border:none; font-size:1.5rem; cursor:pointer; color:#999;">&times;</button>
+      
+      <div style="text-align:center; margin-bottom:24px;">
+        <span style="background:#ffd000; color:#111; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:50px; text-transform:uppercase; letter-spacing:0.1em;">Direct Checkout</span>
+        <h3 style="font-size:1.5rem; margin-top:8px; font-weight:800; letter-spacing:-0.02em;">Order Details</h3>
+        <p id="modal-product-display" style="font-size:0.9rem; color:#666; margin-top:4px; font-weight:600;"></p>
+      </div>
+
+      <form id="cod-checkout-form" onsubmit="handleCodSubmit(event)">
+        <input type="hidden" id="form-product-id">
+        <input type="hidden" id="form-product-name">
+        <input type="hidden" id="form-product-price">
+
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:6px; color:#444;">Full Name</label>
+          <input type="text" id="cust-name" required placeholder="Zain" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:6px; outline:none; font-size:0.95rem;">
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:6px; color:#444;">Phone Number</label>
+          <input type="tel" id="cust-phone" required placeholder="03XXXXXXXXX" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:6px; outline:none; font-size:0.95rem;">
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:6px; color:#444;">Complete Shipping Address</label>
+          <textarea id="cust-address" required placeholder="House number, Street, Sector/Area, City" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:6px; outline:none; font-size:0.95rem; resize:none; height:80px;"></textarea>
+        </div>
+
+        <button type="submit" style="width:100%; padding:14px; background:#ffd000; color:#111; border:none; font-weight:700; font-size:1rem; border-radius:6px; cursor:pointer; text-transform:uppercase; letter-spacing:0.05em; transition:transform 0.2s;">
+          Confirm Order (Rs. <span id="modal-price-display">0</span>)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  function openCodModal(id, name, price) {
+    document.getElementById('form-product-id').value = id;
+    document.getElementById('form-product-name').value = name;
+    document.getElementById('form-product-price').value = price;
+    
+    document.getElementById('modal-product-display').textContent = name;
+    document.getElementById('modal-price-display').textContent = price.toLocaleString();
+    
+    const modal = document.getElementById('cod-modal');
+    modal.style.display = 'flex';
+  }
+
+  function closeCodModal() {
+    document.getElementById('cod-modal').style.display = 'none';
+    document.getElementById('cod-checkout-form').reset();
+  }
+
+  function handleCodSubmit(e) {
+    e.preventDefault();
+    
+    const orderDetails = {
+      productId: document.getElementById('form-product-id').value,
+      productName: document.getElementById('form-product-name').value,
+      totalPrice: document.getElementById('form-product-price').value,
+      customerName: document.getElementById('cust-name').value,
+      customerPhone: document.getElementById('cust-phone').value,
+      customerAddress: document.getElementById('cust-address').value,
+      date: new Date().toLocaleString()
+    };
+
+    console.log("New Order Received:", orderDetails);
+    alert(`Thank you ${orderDetails.customerName}! Your order for "${orderDetails.productName}" has been placed successfully via Cash on Delivery. We will contact you at ${orderDetails.customerPhone} shortly.`);
+    closeCodModal();
+  }
+  </script>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Detail – NayaBuyBazar</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<section class="section" style="padding-top:40px;">
+  <div class="section-inner">
+    <div class="breadcrumb" style="margin-bottom:32px;"><a href="index.html">Home</a> / <a href="products.html">Products</a> / <span id="bc-name">Product</span></div>
+    <div class="product-detail-grid" id="product-detail-container">
+      <div style="text-align:center;padding:80px;color:var(--text-light);">Loading product...</div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Products -->
+<section class="section" style="background:var(--off-white);border-top:1px solid var(--border);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">You May Also Like</div>
+      <h2 class="section-title">Related <em>Products</em></h2>
+    </div>
+    <div class="product-grid" id="related-grid"></div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get('id') || 'samba-og-white';
+  const product = getProductById(productId);
+  
+  if (!product) { document.getElementById('product-detail-container').innerHTML = '<p>Product not found.</p>'; return; }
+  
+  document.title = `${product.name} – NayaBuyBazar`;
+  document.getElementById('bc-name').textContent = product.name;
+
+  const stars = '★'.repeat(Math.floor(product.rating)) + (product.rating % 1 >= 0.5 ? '½' : '');
+  const colorSwatches = product.colors.map((c, i) => `<div class="color-swatch ${i===0?'active':''}" style="background:${c}" title="${c}"></div>`).join('');
+  const sizeButtons = product.sizes.map(s => `<button class="size-btn ${s===42?'active':''}">${s}</button>`).join('');
+  const thumbsHtml = product.imgs.map((img, i) => `<div class="product-thumb ${i===0?'active':''}"><img src="${img}" alt="${product.name} ${i+1}" onerror="this.parentElement.style.background='#f0f0f0'"></div>`).join('');
+
+  document.getElementById('product-detail-container').innerHTML = `
+    <div class="product-gallery">
+      <div class="product-main-img">
+        <img src="${product.imgs[0]}" alt="${product.name}" id="main-product-img" onerror="this.parentElement.style.background='#f0f0f0'">
+      </div>
+      <div class="product-thumbs">${thumbsHtml}</div>
+    </div>
+    <div class="product-detail-info">
+      <div class="product-detail-brand">${product.brand}</div>
+      <h1 class="product-detail-name">${product.name}</h1>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <span style="color:var(--accent-gold);font-size:1rem;">${stars}</span>
+        <span style="font-size:0.82rem;color:var(--text-light);">${product.reviews} reviews</span>
+        ${product.badge ? `<span class="product-badge ${product.badge==='NEW'?'new':product.badge==='SALE'?'sale':''}" style="position:static">${product.badge}</span>` : ''}
+      </div>
+      <div class="product-detail-price">
+        Rs. ${product.price.toLocaleString()}
+        ${product.oldPrice ? `<span class="old">Rs. ${product.oldPrice.toLocaleString()}</span>` : ''}
+        ${product.oldPrice ? `<span class="price-off" style="font-size:0.9rem;margin-left:8px;">${Math.round((1-product.price/product.oldPrice)*100)}% OFF</span>` : ''}
+      </div>
+      <p style="color:var(--text-mid);line-height:1.7;margin:16px 0 24px;font-size:0.92rem;">${product.desc}</p>
+      
+      <div class="color-label">Color: <strong>${product.colors[0]}</strong></div>
+      <div class="color-swatches">${colorSwatches}</div>
+
+      <div class="size-label">
+        Select Size (EU)
+        <a href="faq.html">Size Guide →</a>
+      </div>
+      <div class="size-grid">${sizeButtons}</div>
+
+      <div class="product-detail-cta">
+        <button class="btn-add-cart" onclick="
+          const activeSize = document.querySelector('.size-btn.active')?.textContent || '42';
+          addToCart({id:'${product.id}',name:'${product.name}',price:${product.price},img:'${product.imgs[0]}',brand:'${product.brand}',size:activeSize,color:'Default'});
+        ">
+          <i class="fas fa-shopping-bag"></i> Add to Cart
+        </button>
+        <button class="btn-wishlist-lg" onclick="toggleWishlist({id:'${product.id}',name:'${product.name}',price:${product.price},img:'${product.imgs[0]}',brand:'${product.brand}'});this.style.borderColor='#e8001c';this.style.color='#e8001c'">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+
+      <div class="product-meta">
+        <div class="product-meta-item"><i class="fas fa-shield-alt"></i><span>100% Authentic — Guaranteed genuine product</span></div>
+        <div class="product-meta-item"><i class="fas fa-shipping-fast"></i><span>Free shipping on orders above Rs. 5,000</span></div>
+        <div class="product-meta-item"><i class="fas fa-undo"></i><span>30-day easy return policy</span></div>
+        <div class="product-meta-item"><i class="fas fa-tag"></i><span>SKU: NBB-${product.id.toUpperCase()}</span></div>
+        <div class="product-meta-item"><i class="fas fa-box"></i><span>In stock — Ships in 1-2 business days</span></div>
+      </div>
+    </div>
+  `;
+
+  // Related products
+  const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+  document.getElementById('related-grid').innerHTML = related.map(p => renderProductCard(p)).join('');
+
+  // Re-init gallery
+  initGallery();
+  initSizeSelect();
+  initColorSelect();
+});
+</script>
+</body>
+</html>

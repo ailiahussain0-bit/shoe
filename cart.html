@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart – NayaBuyBazar</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Cart</span></div>
+    <h1 class="page-title">Shopping Cart</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="cart-layout">
+      <div>
+        <div class="cart-table">
+          <div class="cart-table-head">
+            <span>Product</span>
+            <span>Price</span>
+            <span>Quantity</span>
+            <span>Total</span>
+            <span></span>
+          </div>
+          <div class="cart-items-container"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:20px;flex-wrap:wrap;gap:12px;">
+          <a href="products.html" class="btn-secondary" style="font-size:0.8rem;padding:12px 24px;">← Continue Shopping</a>
+        </div>
+      </div>
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-line"><span>Subtotal</span><span class="summary-subtotal">Rs. 0</span></div>
+        <div class="summary-line"><span>Shipping</span><span class="summary-shipping">Rs. 250</span></div>
+        <div class="summary-line"><span>Tax (0%)</span><span>Rs. 0</span></div>
+        <div style="border-top:2px solid var(--text-dark);padding-top:16px;margin-top:8px;">
+          <div class="summary-total"><span>Total</span><span class="summary-total-val">Rs. 0</span></div>
+        </div>
+        <div class="coupon-wrap" style="margin-top:20px;">
+          <input type="text" placeholder="Coupon code">
+          <button onclick="showToast('Coupon applied!','success')">Apply</button>
+        </div>
+        <a href="checkout.html" class="btn-primary" style="display:flex;justify-content:center;margin-top:16px;width:100%;font-size:0.9rem;">
+          <i class="fas fa-lock"></i>&nbsp; Proceed to Checkout
+        </a>
+        <div style="display:flex;justify-content:center;gap:12px;margin-top:16px;opacity:0.4">
+          <i class="fab fa-cc-visa fa-2x"></i>
+          <i class="fab fa-cc-mastercard fa-2x"></i>
+          <i class="fab fa-cc-paypal fa-2x"></i>
+        </div>
+        <p style="font-size:0.72rem;color:var(--text-light);text-align:center;margin-top:10px;">Free shipping on orders above Rs. 5,000</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- You May Also Like -->
+<section class="section" style="background:var(--off-white);border-top:1px solid var(--border);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Don't Forget</div>
+      <h2 class="section-title">You May Also <em>Like</em></h2>
+    </div>
+    <div class="product-grid" id="cart-suggest"></div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const suggest = document.getElementById('cart-suggest');
+  if (suggest) suggest.innerHTML = getFeaturedProducts(4).map(p => renderProductCard(p)).join('');
+});
+</script>
+</body>
+</html>

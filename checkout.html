@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout – NayaBuyBazar</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Checkout</span></div>
+    <h1 class="page-title">Checkout</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="checkout-layout">
+      <div>
+        <div class="form-section">
+          <h3><span class="step-num">1</span> Contact Information</h3>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="Muhammad"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Ali"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="you@example.com"></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" placeholder="+92 300 0000000"></div>
+        </div>
+        <div class="form-section">
+          <h3><span class="step-num">2</span> Shipping Address</h3>
+          <div class="form-group"><label class="form-label">Street Address</label><input class="form-input" type="text" placeholder="House 123, Street 4, Block A"></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">City</label>
+              <select class="form-input">
+                <option>Lahore</option><option>Karachi</option><option>Islamabad</option>
+                <option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Postal Code</label><input class="form-input" type="text" placeholder="54000"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Province</label>
+            <select class="form-input">
+              <option>Punjab</option><option>Sindh</option><option>KPK</option><option>Balochistan</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3><span class="step-num">3</span> Delivery Method</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <label style="display:flex;align-items:center;gap:16px;padding:16px;border:2px solid var(--text-dark);border-radius:var(--radius);cursor:pointer;">
+              <input type="radio" name="delivery" checked> <div><div style="font-weight:600;font-size:0.9rem;">Standard Delivery (2–4 days)</div><div style="font-size:0.78rem;color:var(--text-light);">Free on orders above Rs. 5,000, else Rs. 250</div></div>
+            </label>
+            <label style="display:flex;align-items:center;gap:16px;padding:16px;border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;">
+              <input type="radio" name="delivery"> <div><div style="font-weight:600;font-size:0.9rem;">Express Delivery (1 day)</div><div style="font-size:0.78rem;color:var(--text-light);">Rs. 500 — Available in major cities only</div></div>
+            </label>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3><span class="step-num">4</span> Payment Method</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <label style="display:flex;align-items:center;gap:16px;padding:16px;border:2px solid var(--text-dark);border-radius:var(--radius);cursor:pointer;">
+              <input type="radio" name="payment" checked> <div><div style="font-weight:600;font-size:0.9rem;">Cash on Delivery (COD)</div><div style="font-size:0.78rem;color:var(--text-light);">Pay when your order arrives</div></div>
+            </label>
+            <label style="display:flex;align-items:center;gap:16px;padding:16px;border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;">
+              <input type="radio" name="payment"> <div><div style="font-weight:600;font-size:0.9rem;">Bank Transfer</div><div style="font-size:0.78rem;color:var(--text-light);">Direct bank transfer · details provided after order</div></div>
+            </label>
+            <label style="display:flex;align-items:center;gap:16px;padding:16px;border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;">
+              <input type="radio" name="payment"> <div><div style="font-weight:600;font-size:0.9rem;">EasyPaisa / JazzCash</div><div style="font-size:0.78rem;color:var(--text-light);">Mobile wallet payment</div></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div>
+        <div class="cart-summary">
+          <h3>Your Order</h3>
+          <div id="checkout-items" style="margin-bottom:16px;"></div>
+          <div class="summary-line"><span>Subtotal</span><span class="summary-subtotal">Rs. 0</span></div>
+          <div class="summary-line"><span>Shipping</span><span class="summary-shipping">Rs. 250</span></div>
+          <div style="border-top:2px solid var(--text-dark);padding-top:16px;margin-top:8px;">
+            <div class="summary-total"><span>Total</span><span class="summary-total-val">Rs. 0</span></div>
+          </div>
+          <button class="btn-add-cart" style="width:100%;margin-top:20px;" onclick="placeOrder()">
+            <i class="fas fa-check-circle"></i> Place Order
+          </button>
+          <p style="font-size:0.72rem;color:var(--text-light);text-align:center;margin-top:12px;">
+            <i class="fas fa-lock"></i> Your information is secure and encrypted
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/components.js"></script>
+<script>
+function placeOrder() {
+  showToast('Order placed successfully! You\'ll receive a confirmation shortly.', 'success');
+  localStorage.removeItem('nbb_cart');
+  setTimeout(() => window.location.href = 'track.html', 2000);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const items = document.getElementById('checkout-items');
+  if (items && cart.length > 0) {
+    items.innerHTML = cart.map(i => `
+      <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="width:52px;height:52px;border-radius:var(--radius);overflow:hidden;background:var(--light-gray);flex-shrink:0">
+          <img src="${i.img}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.style.background='#eee'">
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i.name}</div>
+          <div style="font-size:0.72rem;color:var(--text-light)">Size: ${i.size} × ${i.qty}</div>
+        </div>
+        <div style="font-size:0.88rem;font-weight:700;white-space:nowrap">Rs. ${(i.price*i.qty).toLocaleString()}</div>
+      </div>
+    `).join('');
+  }
+  updateCartSummary();
+});
+</script>
+</body>
+</html>
